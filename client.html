@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Người dùng - Nhắn tin Trực tuyến</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* === OVERRIDE: Full-width chat layout without sidebar === */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 30px;
+            background: rgba(20, 12, 35, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+        }
+
+        .top-nav .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-nav .nav-left .back-link {
+            color: #b0b0c0;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-nav .nav-left .back-link:hover {
+            color: #CE93D8;
+        }
+
+        .top-nav .nav-left .room-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-nav .nav-left .room-info .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4caf50;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+        }
+
+        .top-nav .nav-left .room-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #e8e8f0;
+        }
+
+        .top-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-nav .nav-right .nav-icon {
+            color: #8a8a9a;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 6px;
+            transition: color 0.2s;
+        }
+
+        .top-nav .nav-right .nav-icon:hover {
+            color: #CE93D8;
+        }
+
+        .top-nav .search-compact {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .top-nav .search-compact i {
+            color: #6a6a7a;
+            font-size: 0.85rem;
+        }
+
+        .top-nav .search-compact input {
+            background: none;
+            border: none;
+            color: #d0d0d0;
+            outline: none;
+            margin-left: 8px;
+            font-size: 0.9rem;
+            width: 160px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .top-nav .search-compact input::placeholder {
+            color: #5a5a6a;
+        }
+
+        .btn-danger-sm {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-danger-sm:hover {
+            background: rgba(239, 68, 68, 0.25);
+            color: #ff7070;
+        }
+
+        /* Full width chat */
+        .chat-fullwidth {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+
+        .chat-fullwidth .chat-messages {
+            flex: 1;
+            padding: 25px 50px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-fullwidth .chat-input-area {
+            padding: 20px 50px;
+            background: rgba(20, 12, 35, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body data-user-type="client">
+
+    <!-- Nền trang trí -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <div class="container" style="flex-direction: column;">
+
+        <!-- Thanh điều hướng trên cùng -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> Trang chủ</a>
+                <div style="width:1px; height:20px; background:rgba(255,255,255,0.1); margin: 0 5px;"></div>
+                <div class="room-info">
+                    <div class="dot"></div>
+                    <h3>Người dùng</h3>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="search-compact">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm tin nhắn...">
+                </div>
+                <button class="btn-danger-sm" onclick="clearConversation()">
+                    <i class="fas fa-trash-alt"></i> Xóa
+                </button>
+                <i class="fas fa-phone nav-icon"></i>
+                <i class="fas fa-video nav-icon"></i>
+                <i class="fas fa-info-circle nav-icon"></i>
+            </div>
+        </nav>
+
+        <!-- Khu vực chat toàn chiều rộng -->
+        <div class="chat-fullwidth">
+            <div class="chat-messages" id="chatBox">
+                <!-- Tin nhắn được render bởi JS -->
+            </div>
+
+            <div class="chat-input-area">
+                <i class="fas fa-plus-circle input-icon" style="font-size:1.4rem;"></i>
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="Nhập tin nhắn..." rows="1"
+                        style="width: 100%; padding: 14px 22px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.04); color: #e0e0e0; font-size: 1rem; outline: none; transition: all 0.3s; resize: none; overflow-y: auto; line-height: 1.5; max-height: 120px; font-family: 'Inter', sans-serif;"></textarea>
+                </div>
+                <i class="far fa-smile input-icon"></i>
+                <button class="send-btn" id="sendBtn"
+                    style="width:48px; height:48px; border-radius: 8px; font-size:1rem;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal chỉnh sửa -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h3>Sửa nội dung</h3>
+            <textarea id="editInput" rows="3"
+                style="width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: #e0e0e0; border-radius: 8px; margin-bottom: 25px; font-size: 1rem; outline: none; resize: none; font-family: 'Inter', sans-serif; line-height: 1.5;"></textarea>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeEditModal()">Hủy bỏ</button>
+                <button class="btn-save" onclick="confirmEdit()">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Online - Văn Hải Đăng</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #0a0a0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ===== SPLIT SCREEN LAYOUT ===== */
+    .left-panel {
+      width: 55%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .right-panel {
+      width: 45%;
+      background: linear-gradient(145deg, #1a0933, #0d0d2b, #120a28);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ===== FLOATING PARTICLES ===== */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: drift linear infinite;
+    }
+
+    .particle:nth-child(1) {
+      width: 6px;
+      height: 6px;
+      background: #9D50BB;
+      top: 20%;
+      left: 30%;
+      animation-duration: 8s;
+      opacity: 0.6;
+    }
+
+    .particle:nth-child(2) {
+      width: 4px;
+      height: 4px;
+      background: #6E48AA;
+      top: 60%;
+      left: 70%;
+      animation-duration: 12s;
+      opacity: 0.4;
+    }
+
+    .particle:nth-child(3) {
+      width: 8px;
+      height: 8px;
+      background: #E040FB;
+      top: 80%;
+      left: 20%;
+      animation-duration: 10s;
+      opacity: 0.3;
+    }
+
+    .particle:nth-child(4) {
+      width: 3px;
+      height: 3px;
+      background: #CE93D8;
+      top: 40%;
+      left: 50%;
+      animation-duration: 15s;
+      opacity: 0.5;
+    }
+
+    .particle:nth-child(5) {
+      width: 5px;
+      height: 5px;
+      background: #AB47BC;
+      top: 10%;
+      left: 80%;
+      animation-duration: 9s;
+      opacity: 0.35;
+    }
+
+    .particle:nth-child(6) {
+      width: 7px;
+      height: 7px;
+      background: #7C4DFF;
+      top: 70%;
+      left: 40%;
+      animation-duration: 11s;
+      opacity: 0.25;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(0) translateX(0);
+      }
+
+      25% {
+        transform: translateY(-30px) translateX(20px);
+      }
+
+      50% {
+        transform: translateY(-10px) translateX(-15px);
+      }
+
+      75% {
+        transform: translateY(-40px) translateX(10px);
+      }
+
+      100% {
+        transform: translateY(0) translateX(0);
+      }
+    }
+
+    /* ===== GLOW CIRCLE ===== */
+    .glow-ring {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid rgba(157, 80, 187, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      animation: rotateGlow 10s linear infinite;
+    }
+
+    .glow-ring::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: #9D50BB;
+      animation: rotateGlow 3s linear infinite;
+    }
+
+    .glow-ring::after {
+      content: '';
+      position: absolute;
+      width: 85%;
+      height: 85%;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: #6E48AA;
+      animation: rotateGlow 5s linear infinite reverse;
+    }
+
+    @keyframes rotateGlow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .glow-icon {
+      font-size: 4rem;
+      color: #CE93D8;
+      text-shadow: 0 0 30px rgba(157, 80, 187, 0.5);
+      z-index: 1;
+    }
+
+    /* ===== LEFT PANEL CONTENT ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(157, 80, 187, 0.1);
+      border: 1px solid rgba(157, 80, 187, 0.25);
+      border-radius: 50px;
+      color: #CE93D8;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 30px;
+      width: fit-content;
+    }
+
+    .badge i {
+      font-size: 0.7rem;
+    }
+
+    .left-panel h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .left-panel h1 span {
+      background: linear-gradient(135deg, #9D50BB, #6E48AA);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .left-panel p {
+      font-size: 1.1rem;
+      color: #8a8a9a;
+      line-height: 1.7;
+      margin-bottom: 45px;
+      max-width: 480px;
+    }
+
+    .left-panel p strong {
+      color: #CE93D8;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-landing {
+      padding: 15px 32px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-host {
+      background: linear-gradient(135deg, #9D50BB, #6E48AA);
+      color: white;
+      box-shadow: 0 8px 25px rgba(157, 80, 187, 0.3);
+    }
+
+    .btn-host:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(157, 80, 187, 0.45);
+    }
+
+    .btn-client {
+      background: rgba(255, 255, 255, 0.04);
+      color: #d0d0d0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-client:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(157, 80, 187, 0.4);
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* ===== FEATURES ROW ===== */
+    .features {
+      display: flex;
+      gap: 30px;
+      margin-top: 55px;
+      padding-top: 35px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #7a7a8a;
+    }
+
+    .feature-item i {
+      color: #9D50BB;
+      font-size: 1rem;
+    }
+
+    /* ===== DECORATIVE LINE ===== */
+    .divider-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, #9D50BB, transparent);
+      opacity: 0.4;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+
+      .left-panel {
+        width: 100%;
+        padding: 50px 30px;
+      }
+
+      .right-panel {
+        display: none;
+      }
+
+      .left-panel h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LEFT: Content -->
+  <div class="left-panel">
+    <div class="badge">
+      <i class="fas fa-circle"></i>
+      Đồ án Điện toán
+    </div>
+
+    <h1>Ứng dụng <span>Nhắn tin<br>Trực tuyến</span></h1>
+
+    <p>
+      Được phát triển bởi <strong>Văn Hải Đăng</strong>. Hệ thống hỗ trợ giao tiếp thời gian thực
+      với đầy đủ tính năng quản lý tin nhắn: Thêm, Sửa, Xóa và Tìm kiếm nhanh.
+    </p>
+
+    <div class="btn-group">
+      <a href="host.html" class="btn-landing btn-host">
+        <i class="fas fa-headset"></i> Vào trang Admin
+      </a>
+      <a href="client.html" class="btn-landing btn-client">
+        <i class="fas fa-comment-dots"></i> Vào trang Khách
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <i class="fas fa-bolt"></i> Thời gian thực
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-shield-halved"></i> Bảo mật
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-database"></i> SQL Server
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Visual -->
+  <div class="right-panel">
+    <div class="divider-line"></div>
+
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="glow-ring">
+      <i class="fas fa-comments glow-icon"></i>
+    </div>
+  </div>
+
+</body>
+
+</html>
