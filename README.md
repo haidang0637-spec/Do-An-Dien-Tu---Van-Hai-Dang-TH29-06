@@ -123,7 +123,7 @@ Một số tính năng có thể bổ sung:
 
 ## 👨‍💻 Author
 
-**Dinh Van Hoang**
+**Van Hai Dang**
 
 ---
 
