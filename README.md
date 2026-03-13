@@ -63,7 +63,7 @@ git clone https://github.com/haidang0637-spec/Do-An-Dien-Tu---Van-Hai-Dang-TH29-
 ### Bước 2: Vào thư mục dự án
 
 ```bash
-cd chat-support-system
+cd Do-An-Dien-Tu---Van-Hai-Dang-TH29-06
 ```
 
 ### Bước 3: Cài đặt thư viện cần thiết
