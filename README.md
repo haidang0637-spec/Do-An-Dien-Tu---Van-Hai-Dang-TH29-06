@@ -57,7 +57,7 @@ Dự án được xây dựng bằng các công nghệ web phổ biến:
 ### Bước 1: Clone project
 
 ```bash
-git clone https://github.com/username/chat-support-system.git
+git clone https://github.com/haidang0637-spec/Do-An-Dien-Tu---Van-Hai-Dang-TH29-06.git
 ```
 
 ### Bước 2: Vào thư mục dự án
